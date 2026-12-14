@@ -1,4 +1,4 @@
-#  Food Image Classification System Using CNNs and Transfer Learning
+# Food Image Classification System Using CNNs and Transfer Learning
 
 ## 1. Project Overview
 
@@ -33,6 +33,14 @@ The dataset contains:
 - 101,000 food images.
 - 750 training images per category.
 - 250 test images per category.
+
+Dataset Licensing and Usage
+
+The Food-101 dataset is obtained from Hugging Face. Its licence metadata is listed as unknown. According to the dataset documentation, the images originate from Foodspotting and are not owned by ETH Zurich. Any use beyond scientific fair use requires permission from the respective image owners in accordance with Foodspotting's terms of use.
+
+The dataset was used for academic learning and research purposes.
+
+Dataset source: https://huggingface.co/datasets/ethz/food101
 
 ### Data Preparation
 
@@ -111,12 +119,12 @@ The confusion matrix analysis used a sample of 2,000 test images.
 
 The selected model was examined using several evaluation techniques:
 
-- Accuracy: Measures the proportion of correctly classified images.
-- Precision: Measures how many images predicted as a particular category were correct.
-- Recall: Measures how many actual images in a category were correctly identified.
-- F1-score: Combines precision and recall.
-- Confusion Matrix: Shows correct and incorrect classifications across food categories.
-- Incorrect Prediction Analysis: Helps identify examples where the model makes mistakes.
+- **Accuracy:** Measures the proportion of correctly classified images.
+- **Precision:** Measures how many images predicted as a particular category were correct.
+- **Recall:** Measures how many actual images in a category were correctly identified.
+- **F1-score:** Combines precision and recall.
+- **Confusion Matrix:** Shows correct and incorrect classifications across food categories.
+- **Incorrect Prediction Analysis:** Helps identify examples where the model makes mistakes.
 
 These evaluation methods provided a broader understanding of the model's performance.
 
@@ -141,7 +149,7 @@ The model is deployed through a web application built using Streamlit.
 
 **Live Application:**
 
-[Open the Food Image Classification System](https://applied-data-science-nabakka-mary-and-winnie-among-lqedttry2mh.streamlit.app/)
+[Open the Food Image Classification System](https://applied-data-science-nabakka-mary-and-winnie-among-mh3bh9afj8c.streamlit.app/)
 
 ### Application Features
 
@@ -248,10 +256,21 @@ The selected model was successfully uploaded to Hugging Face and integrated into
 
 The project provided practical experience in data preparation, exploratory data analysis, deep learning, model evaluation, deployment and collaborative software development.
 
-## 14. Team Members
+## 14. Team Members and Contributions
 
-- **Nabakka Mary**
-- **Winnie Among**
+**Nabakka Mary**
+- Dataset preparation and preprocessing.
+- Development and training of DNN, CNN and MobileNetV2 models.
+- Model evaluation and performance comparison.
+- Uploading the trained model to Hugging Face.
+- Developing and deploying the Streamlit application.
+
+**Winnie Among**
+- Exploratory Data Analysis (EDA).
+- Project documentation and README preparation.
+- Analysis and presentation of project results.
+- Testing the classification system.
+- Preparing the project presentation and demonstration.
 
 ## 15. Project Links
 
@@ -259,11 +278,6 @@ The project provided practical experience in data preparation, exploratory data 
 |---|---|
 | GitHub Repository | [View Source Code](https://github.com/mugagga-dotcom/Applied-Data-Science-Nabakka-Mary-and-Winnie-Among) |
 | Hugging Face Model | [View Trained Model](https://huggingface.co/NabakkaMary/food-image-classification-model) |
-| Live Web Application | [Launch Application](https://applied-data-science-nabakka-mary-and-winnie-among-lqedttry2mh.streamlit.app/) |
+| Live Web Application | [Launch Application](https://applied-data-science-nabakka-mary-and-winnie-among-mh3bh9afj8c.streamlit.app/) |
 | Dataset | [Food-101 Dataset](https://huggingface.co/datasets/ethz/food101) |
 
----
-
-**Project:** Food Image Classification System Using CNNs and Transfer Learning  
-**Field:** Applied Data Science  
-**Team Members:** Nabakka Mary and Winnie Among
