@@ -1,15 +1,23 @@
 # Food Image Classification System Using CNNs and Transfer Learning
 
-## 1. Project Overview
+## 1. Problem Definition
 
-Food plays an important role in everyday life, and image classification can make it easier to identify different types of food automatically.
+Many people cannot tell what a dish is just by looking at it. This affects three groups in particular:
 
-This project focuses on developing a Food Image Classification System using Deep Learning. The system uses Convolutional Neural Networks (CNNs) and Transfer Learning to classify food images into different categories.
+- **People managing their diet**, such as people with diabetes or people counting calories, who need the name of a dish before they can look up its nutrition.
+- **People with food allergies or restrictions**, who want to know what a dish is before eating it.
+- **Travellers, students and people trying new cuisines**, who meet unfamiliar dishes and cannot name or search for them.
 
-We trained and evaluated different deep learning models and selected MobileNetV2 as the final model because it achieved better test accuracy than the CNN baseline.
+Typing a description into a search engine is difficult when you do not know the dish's name. Our system lets a user upload a photo of a dish and returns the most likely food category with a confidence score. The user can then use that name to look up ingredients, nutrition information or recipes.
 
-The trained model is integrated into a web application where users can upload food images and receive predictions with confidence scores.
+**Application area:** Computer Vision (image classification).
 
+### Data Cleaning
+
+- All images were converted to RGB so that grayscale or other formats do not break the models.
+- [Corrupt or unreadable images were checked for and removed: X images removed.]  <-- keep this line only if you really did it
+- The validation set was taken from the official training images using a [stratified / random] split with random seed [42], so every food category is represented in each set. The official Food-101 test images were used as our test set and were never used for training.
+- 
 ## 2. Project Objectives
 
 The main objectives of this project are to:
@@ -63,17 +71,20 @@ The dataset was organized as follows:
 | Testing | 25,250 |
 | **Total** | **101,000** |
 
+
 ## 4. Exploratory Data Analysis
 
 Exploratory Data Analysis (EDA) was performed to understand the dataset before training the models.
 
-The analysis included:
+**Finding 1: Class distribution.** All 101 food categories have the same number of images (750 training and 250 test per category), so the dataset is balanced and accuracy is a fair metric.
 
-- Examining the distribution of food categories.
-- Visualizing sample food images.
-- Exploring image characteristics and dimensions.
-- Understanding the variety of food images represented in the dataset.
+**Finding 2: Image sizes and shapes.**  The original images have different widths, heights and aspect ratios, with most having a longest side of about 512 pixels. Because of this, all images were resized to 64 × 64 pixels, which also reduces detail.
 
+![Image sizes](results/eda_image_sizes.png)
+
+**Finding 3: Variety within the images.** [Write what you saw in the sample images, for example: photos have very different lighting, backgrounds and angles, some contain several foods in one image, and some categories look very similar (for example cup cakes and chocolate cake).]
+
+![Sample images](results/eda_samples.png)
 These steps helped us understand the data and prepare it for model development.
 
 ## 5. Models Developed
@@ -144,6 +155,27 @@ The repository contains:
 The web application downloads these files from Hugging Face when loading the model.
 
 ## 9. Web Application
+### Application Features
+
+Users can:
+
+1. Upload food images in JPG, JPEG or PNG format.
+2. Preview the uploaded image.
+3. Submit the image for classification.
+4. View the top three predicted food categories with confidence scores.
+5. See a clear error message if the uploaded file is not a valid image. [keep only if your app does this]
+6. Use the application on both a phone and a computer.
+
+### Application Testing
+
+The deployed application was tested with sample food images. These are demonstrations, not a measure of overall accuracy (see Section 6 for the full test results).
+
+| Test image | Predicted category | Confidence |
+|---|---|---:|
+| Pizza | Pizza | 99.69% |
+| Grilled chicken, rice and salad | Lobster roll sandwich (incorrect) | 26.41% |
+
+The pizza image was correctly identified. The second image contained several foods and was misclassified, which shows that the model struggles with mixed plates and that low confidence scores often indicate an unreliable prediction.
 
 The model is deployed through a web application built using Streamlit.
 
@@ -224,18 +256,44 @@ streamlit run streamlit_app.py
 
 The application will open in a browser where users can upload food images and view predictions.
 
+
 ## 12. Responsible Use and Limitations
 
-The system is intended for educational and experimental food image classification purposes.
+This system is intended for educational and experimental purposes only.
 
-Some limitations include:
+### Who could be harmed if the model makes mistakes
 
-- The model may incorrectly classify certain food images.
-- Some food categories have visually similar characteristics.
-- Image quality, lighting, background and presentation can influence predictions.
-- The test accuracy indicates that the model still has room for improvement.
+- **People with food allergies or medical diets** could eat something unsafe if they trust a wrong prediction.
+- **People managing their weight or blood sugar**, such as people with diabetes, could look up the wrong nutrition information for a dish that was misidentified.
+- **Users generally** may be misled by confident-looking scores. With a test accuracy of 26.12%, wrong predictions are common.
+
+For these reasons, the application must **never** be used to decide whether a food is safe to eat or to make medical or dietary decisions.
+
+### Bias in the data
+
+- **Limited food diversity:** Food-101 contains mainly Western and Asian dishes. Many African and local foods (for example matooke, posho or rolex) are not included, so the model cannot recognise them and will wrongly name the closest known dish.
+- **Image source bias:** The images come from one food-sharing website (Foodspotting) and often show restaurant-style presentation and good-quality cameras. Home-cooked meals, different plates, poor lighting or low-quality phone cameras may give worse results.
+- **Label noise:** Some images in the dataset may be wrongly labelled.
+- **Closed set:** The model can only choose from its 101 known categories. It will always give a food name, even for an image that is not food.
+
+### Other limitations
+
+- The model may incorrectly classify certain food images, especially visually similar foods.
+- Image quality, lighting, background and presentation influence predictions.
+- Images were resized to 64 × 64 pixels, which removes fine detail.
+- The models were trained for a small number of epochs because of the limits of the free Colab GPU.
 - Confidence scores should not be interpreted as guaranteed correctness.
+- The app is hosted on the free Streamlit tier, so it may take time to wake up after a period of inactivity.
 
+### Possible Improvements
+
+- Train for more epochs and tune hyperparameters.
+- Use a higher image resolution (for example 128 × 128 or 224 × 224).
+- Explore other transfer learning models (such as EfficientNet) and fine-tune more layers.
+- Add local and African dishes by collecting our own photos.
+- Add a "not food" or "unknown" option for unclear images.
+- Detect several foods in one image instead of choosing a single category.
+- Evaluate on more real-world photos taken with phones.
 ### Possible Improvements
 
 Future improvements could include:
@@ -272,6 +330,7 @@ The project provided practical experience in data preparation, exploratory data 
 - Testing the classification system.
 - Preparing the project presentation and demonstration.
 
+
 ## 15. Project Links
 
 | Resource | Link |
@@ -280,4 +339,11 @@ The project provided practical experience in data preparation, exploratory data 
 | Hugging Face Model | [View Trained Model](https://huggingface.co/NabakkaMary/food-image-classification-model) |
 | Live Web Application | [Launch Application](https://applied-data-science-nabakka-mary-and-winnie-among-mh3bh9afj8c.streamlit.app/) |
 | Dataset | [Food-101 Dataset](https://huggingface.co/datasets/ethz/food101) |
+
+## 16. Sources and Acknowledgements
+
+- **Dataset:** Bossard, L., Guillaumin, M. and Van Gool, L. (2014). *Food-101 – Mining Discriminative Components with Random Forests.* European Conference on Computer Vision (ECCV). Accessed through Hugging Face: https://huggingface.co/datasets/ethz/food101
+- **Model architecture:** Sandler, M., Howard, A., Zhu, M., Zhmoginov, A. and Chen, L.-C. (2018). *MobileNetV2: Inverted Residuals and Linear Bottlenecks.* CVPR. Pretrained ImageNet weights were loaded through Keras Applications.
+- **Libraries:** TensorFlow/Keras, NumPy, Matplotlib, scikit-learn, Hugging Face Hub and Streamlit.
+
 
