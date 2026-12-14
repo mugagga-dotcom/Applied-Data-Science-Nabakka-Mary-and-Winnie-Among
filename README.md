@@ -1,141 +1,269 @@
-# Food Image Classification Using Convolutional Neural Networks and Transfer Learning
+# 🍽️ Food Image Classification System Using CNNs and Transfer Learning
 
-## Project Overview
+## 1. Project Overview
 
-Food is an important part of everyday life, and identifying different food categories from images is an interesting application of Artificial Intelligence.
+Food plays an important role in everyday life, and image classification can make it easier to identify different types of food automatically.
 
-This project focuses on developing a Food Image Classification System using Deep Learning. We explored how neural networks can learn visual features from food images and use them to identify different food categories.
+This project focuses on developing a Food Image Classification System using Deep Learning. The system uses Convolutional Neural Networks (CNNs) and Transfer Learning to classify food images into different categories.
 
-The project applies Convolutional Neural Networks (CNNs) and Transfer Learning to build and evaluate image classification models.
+We trained and evaluated different deep learning models and selected MobileNetV2 as the final model because it achieved better test accuracy than the CNN baseline.
 
-## Project Team
+The trained model is integrated into a web application where users can upload food images and receive predictions with confidence scores.
 
-- Nabakka Mary
-- Winnie Among
+## 2. Project Objectives
 
-## Objectives
+The main objectives of this project are to:
 
-The main objectives of this project were to:
+- Develop a deep learning model for food image classification.
+- Explore and prepare the Food-101 dataset.
+- Train and compare different neural network architectures.
+- Evaluate model performance using appropriate classification metrics.
+- Deploy the selected model through a user-friendly web application.
+- Demonstrate how deep learning can be applied to image recognition.
 
-- Explore and prepare a food image dataset for classification.
-- Understand the use of deep learning in image recognition.
-- Develop and train different neural network models.
-- Apply transfer learning using MobileNetV2.
-- Evaluate and compare the performance of the trained models.
-- Develop an application that allows users to upload food images and receive predictions.
+## 3. Dataset Description
 
-## Dataset
+The project uses the **Food-101 dataset**, obtained from Hugging Face.
 
-We used the **Food-101 dataset**, obtained from Hugging Face.
+**Dataset:** [Food-101 on Hugging Face](https://huggingface.co/datasets/ethz/food101)
 
 The dataset contains:
 
-- 101 different food categories.
+- 101 food categories.
 - 101,000 food images.
-- 1,000 images for each food category.
+- 750 training images per category.
+- 250 test images per category.
 
-Dataset source: [Food-101 on Hugging Face](https://huggingface.co/datasets/ethz/food101)
+### Data Preparation
 
-## Data Preparation
+The images were prepared before model training through the following steps:
 
-The dataset was prepared for model training and evaluation through the following steps:
+1. Loading the Food-101 dataset.
+2. Resizing images to 64 × 64 pixels.
+3. Converting images to RGB format.
+4. Normalizing pixel values to a range of 0 to 1.
+5. Organizing the data into training, validation and testing sets.
 
-- Loading the food images and their corresponding labels.
-- Resizing images to 64 × 64 pixels.
-- Converting images into RGB format.
-- Normalizing pixel values to a range of 0 to 1.
-- Dividing the data into training, validation and testing sets.
+### Dataset Splitting
 
-The dataset was divided into:
+The dataset was organized as follows:
 
-| Dataset | Number of images |
+| Dataset | Number of Images |
 |---|---:|
 | Training | 60,600 |
 | Validation | 15,150 |
 | Testing | 25,250 |
+| **Total** | **101,000** |
 
-## Models Developed
+## 4. Exploratory Data Analysis
 
-We explored three deep learning approaches:
+Exploratory Data Analysis (EDA) was performed to understand the dataset before training the models.
 
-### 1. Dense Neural Network
+The analysis included:
 
-A Dense Neural Network was developed as an initial approach to image classification. It was trained for 3 epochs to establish a baseline for our experiments.
+- Examining the distribution of food categories.
+- Visualizing sample food images.
+- Exploring image characteristics and dimensions.
+- Understanding the variety of food images represented in the dataset.
 
-### 2. Convolutional Neural Network (CNN)
+These steps helped us understand the data and prepare it for model development.
 
-A CNN model was developed to learn visual patterns and features from food images. It was trained for 5 epochs and evaluated using the test dataset.
+## 5. Models Developed
 
-### 3. MobileNetV2 – Transfer Learning
+Three neural network approaches were explored during the project.
 
-We used MobileNetV2, a pre-trained deep learning model, through transfer learning. This approach allowed us to use previously learned image features for our food classification task. The model was trained for 3 epochs.
+### A. Dense Neural Network
 
-## Model Performance
+A Dense Neural Network was developed as an initial experiment to explore image classification using neural network layers.
 
-The CNN and MobileNetV2 models were evaluated using the same test dataset.
+### B. Convolutional Neural Network (CNN)
 
-| Model | Training epochs | Test accuracy |
+A CNN was developed as a baseline image classification model. It uses convolutional and pooling layers to learn visual features from food images.
+
+### C. MobileNetV2 (Transfer Learning)
+
+MobileNetV2 was implemented using transfer learning. It uses a pre-trained architecture to extract useful image features and adapt them to the food classification task.
+
+MobileNetV2 was selected as the final model because it achieved better test accuracy than the CNN baseline.
+
+## 6. Model Performance and Comparison
+
+The models were evaluated using the test dataset.
+
+| Model | Training Epochs | Test Accuracy |
 |---|---:|---:|
-| CNN | 5 | 16.44% |
+| CNN Baseline | 5 | 16.44% |
 | MobileNetV2 | 3 | 26.12% |
 
-MobileNetV2 achieved the higher test accuracy of 26.12% and was selected as our best-performing model.
+### Selected Model
 
-## Model Evaluation
+MobileNetV2 achieved a test accuracy of **26.12%**, compared with 16.44% for the CNN baseline.
 
-We used several evaluation techniques to understand model performance:
+This represents an improvement of 9.68 percentage points in test accuracy.
 
-- Accuracy and loss.
-- Precision, recall and F1-score.
-- Classification report.
-- Confusion matrix.
-- Examination of incorrectly classified images.
+MobileNetV2 was therefore selected for deployment.
 
-These techniques helped us understand how the models performed across the different food categories.
+Additional evaluation was performed using precision, recall, F1-score, a confusion matrix and examples of incorrect predictions.
 
-## Application
+The confusion matrix analysis used a sample of 2,000 test images.
 
-The project includes a web-based Food Image Classification application. Users can upload a food photograph and receive the model's predicted food categories.
+## 7. Model Evaluation
 
-**Hosted application:**  
-[Food Image Classifier on Hugging Face](https://huggingface.co/spaces/NabakkaMary/food-image-classifier)
+The selected model was examined using several evaluation techniques:
 
-## Trained Model
+- Accuracy: Measures the proportion of correctly classified images.
+- Precision: Measures how many images predicted as a particular category were correct.
+- Recall: Measures how many actual images in a category were correctly identified.
+- F1-score: Combines precision and recall.
+- Confusion Matrix: Shows correct and incorrect classifications across food categories.
+- Incorrect Prediction Analysis: Helps identify examples where the model makes mistakes.
 
-The trained MobileNetV2 model and its corresponding class names are hosted on Hugging Face.
+These evaluation methods provided a broader understanding of the model's performance.
 
-[View our Food Image Classification Model](https://huggingface.co/NabakkaMary/food-image-classification-model)
+## 8. Model Hosting
 
-## Application Testing
+The trained MobileNetV2 model and its class names were uploaded to Hugging Face.
 
-During application testing, a pizza image was uploaded to the deployed food classification system. The MobileNetV2 model correctly predicted the food category as pizza with a confidence score of 99.69%. This demonstrated that the hosted application could receive an image, process it and return a prediction.
+**Hugging Face Model Repository:**
 
-## Technologies Used
+[Food Image Classification Model](https://huggingface.co/NabakkaMary/food-image-classification-model)
 
-- Python
-- TensorFlow and Keras
-- NumPy
-- Pandas
-- Matplotlib
-- Scikit-learn
-- Google Colab
-- Hugging Face
-- Gradio
-- GitHub
+The repository contains:
 
-## Responsible Use
+- `food_classification_model.keras` – The trained classification model.
+- `class_names.json` – The food category labels used by the model.
 
-Food image classification can support learning and research in computer vision. The predictions produced by the system should be understood as model-based estimates. Dataset representation and image quality are important considerations when interpreting classification results.
+The web application downloads these files from Hugging Face when loading the model.
 
-## Conclusion
+## 9. Web Application
 
-Through this project, we gained practical experience in preparing image datasets, building deep learning models, applying transfer learning and evaluating classification performance.
+The model is deployed through a web application built using Streamlit.
 
-Comparing the different approaches helped us understand the value of convolutional neural networks and pre-trained models in image classification.
+**Live Application:**
 
-The project also gave us an opportunity to apply data science concepts to a practical real-world problem.
+[Open the Food Image Classification System](https://applied-data-science-nabakka-mary-and-winnie-among-lqedttry2mh.streamlit.app/)
+
+### Application Features
+
+Users can:
+
+1. Upload food images in JPG, JPEG or PNG format.
+2. Preview the uploaded image.
+3. Submit the image for classification.
+4. View the top three predicted food categories.
+5. View the confidence scores for each prediction.
+
+### Application Testing
+
+The deployed application was tested using sample food images.
+
+One of the tests involved uploading a pizza image.
+
+The model returned the following results:
+
+| Predicted Category | Confidence |
+|---|---:|
+| Pizza | 99.69% |
+| Paella | 0.05% |
+| Macaroni and Cheese | 0.04% |
+
+The model correctly identified the pizza image, demonstrating that the deployed application could process an uploaded image and return classification results.
+
+Another test using an image containing grilled chicken, rice and salad returned `lobster_roll_sandwich` as its highest prediction, with 26.41% confidence. This illustrates that predictions can vary depending on the image.
+
+## 10. Technologies and Tools Used
+
+The project was developed using the following technologies:
+
+- Python – Main programming language.
+- TensorFlow and Keras – Deep learning model development.
+- MobileNetV2 – Transfer learning architecture.
+- NumPy – Numerical operations.
+- Matplotlib – Data visualization.
+- Scikit-learn – Model evaluation.
+- Google Colab – Model development and training.
+- Hugging Face – Dataset access and trained model hosting.
+- Streamlit – Web application development and deployment.
+- GitHub – Project version control and collaboration.
+
+## 11. How to Run the Application Locally
+
+To run the application on a local computer:
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/mugagga-dotcom/Applied-Data-Science-Nabakka-Mary-and-Winnie-Among.git
+```
+
+### Step 2: Open the Project Folder
+
+```bash
+cd Applied-Data-Science-Nabakka-Mary-and-Winnie-Among
+```
+
+### Step 3: Install the Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 4: Run the Application
+
+```bash
+streamlit run streamlit_app.py
+```
+
+The application will open in a browser where users can upload food images and view predictions.
+
+## 12. Responsible Use and Limitations
+
+The system is intended for educational and experimental food image classification purposes.
+
+Some limitations include:
+
+- The model may incorrectly classify certain food images.
+- Some food categories have visually similar characteristics.
+- Image quality, lighting, background and presentation can influence predictions.
+- The test accuracy indicates that the model still has room for improvement.
+- Confidence scores should not be interpreted as guaranteed correctness.
+
+### Possible Improvements
+
+Future improvements could include:
+
+- Training with more epochs and experimenting with model parameters.
+- Increasing image resolution.
+- Exploring additional transfer learning architectures.
+- Improving classification performance across all food categories.
+- Expanding testing using different real-world food images.
+
+## 13. Conclusion
+
+This project demonstrated the application of deep learning techniques in food image classification.
+
+Different neural network approaches were explored, and MobileNetV2 achieved better test accuracy than the CNN baseline.
+
+The selected model was successfully uploaded to Hugging Face and integrated into a Streamlit web application. The deployed system accepts food images and returns predicted categories with confidence scores.
+
+The project provided practical experience in data preparation, exploratory data analysis, deep learning, model evaluation, deployment and collaborative software development.
+
+## 14. Team Members
+
+- **Nabakka Mary**
+- **Winnie Among**
+
+## 15. Project Links
+
+| Resource | Link |
+|---|---|
+| GitHub Repository | [View Source Code](https://github.com/mugagga-dotcom/Applied-Data-Science-Nabakka-Mary-and-Winnie-Among) |
+| Hugging Face Model | [View Trained Model](https://huggingface.co/NabakkaMary/food-image-classification-model) |
+| Live Web Application | [Launch Application](https://applied-data-science-nabakka-mary-and-winnie-among-lqedttry2mh.streamlit.app/) |
+| Dataset | [Food-101 Dataset](https://huggingface.co/datasets/ethz/food101) |
 
 ---
 
-**Project by Nabakka Mary and Winnie Among**  
-*Applied Data Science Capstone Project – 2026*
+**Project:** Food Image Classification System Using CNNs and Transfer Learning  
+**Field:** Applied Data Science  
+**Team Members:** Nabakka Mary and Winnie Among
