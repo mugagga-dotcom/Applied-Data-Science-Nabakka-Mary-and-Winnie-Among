@@ -106,6 +106,10 @@ The trained MobileNetV2 model and its corresponding class names are hosted on Hu
 
 [View our Food Image Classification Model](https://huggingface.co/NabakkaMary/food-image-classification-model)
 
+## Application Testing
+
+During application testing, a pizza image was uploaded to the deployed food classification system. The MobileNetV2 model correctly predicted the food category as pizza with a confidence score of 99.69%. This demonstrated that the hosted application could receive an image, process it and return a prediction.
+
 ## Technologies Used
 
 - Python
