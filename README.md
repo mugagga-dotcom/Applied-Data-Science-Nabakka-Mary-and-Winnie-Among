@@ -1,4 +1,4 @@
-# 🍽️ Food Image Classification System Using CNNs and Transfer Learning
+#  Food Image Classification System Using CNNs and Transfer Learning
 
 ## 1. Project Overview
 
