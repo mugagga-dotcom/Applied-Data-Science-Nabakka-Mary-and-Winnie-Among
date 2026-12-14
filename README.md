@@ -80,11 +80,11 @@ Exploratory Data Analysis (EDA) was performed to understand the dataset before t
 
 **Finding 2: Image sizes and shapes.**  The original images have different widths, heights and aspect ratios, with most having a longest side of about 512 pixels. Because of this, all images were resized to 64 × 64 pixels, which also reduces detail.
 
-![Image sizes](results/eda_image_sizes.png)
 
-**Finding 3: Variety within the images.** [Write what you saw in the sample images, for example: photos have very different lighting, backgrounds and angles, some contain several foods in one image, and some categories look very similar (for example cup cakes and chocolate cake).]
 
-![Sample images](results/eda_samples.png)
+**Finding 3: Variety within the images.** Photos have very different lighting, backgrounds and angles, some contain several foods in one image, and some categories look very similar (for example cup cakes and chocolate cake).
+
+
 These steps helped us understand the data and prepare it for model development.
 
 ## 5. Models Developed
