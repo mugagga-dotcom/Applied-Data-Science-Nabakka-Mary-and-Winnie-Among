@@ -1,0 +1,7 @@
+
+tensorflow
+numpy
+pillow
+huggingface_hub
+gradio
+spaces
